@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Від запиту до проблеми: підсумковий тренажер модуля 1</title>
+<meta name="claude:search" content="Підсумковий тренажер модуля 1 курсу «Research for non-researchers»: учасник обирає кейс і варіант B2C чи B2B, отримує запит від стейкхолдера й проходить шість кроків: відділити проблему від рішення, обрати outcome, знайти припущення й упередження, розсортувати питання і переписати запит. Синьо-жовтий навчальний тренажер із розбором.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#1a1a1a,#f2f4fb);--muted:light-dark(#5c5c5c,#b6bdd6);--navy:light-dark(#01125c,#c9d2ff);--card:light-dark(#ffffff,#121c44);--line:light-dark(#e3e3e3,#2a3566);--soft:light-dark(#fff7dc,#2b2a1a);--yel:#fbc00a;--ok:light-dark(#1f7a3d,#7fd59b);--okbg:light-dark(#eaf6ee,#16301f);--bad:light-dark(#a32d2d,#f09a9a);--badbg:light-dark(#fcebeb,#3a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 'Noto Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{color:var(--navy);line-height:1.15;margin:0}
+button,textarea{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#01125c;color:#fff;padding:36px 0 28px}
+.top h1{color:#fff;font-size:clamp(30px,5vw,46px)}
+.top .kick{color:var(--yel);font-weight:700;font-size:15px;margin-bottom:8px}
+.top p{margin:12px 0 0;color:#dfe4f7;max-width:62ch}
+.steps{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.steps span{flex:1 1 120px;font-size:14px;line-height:1.3;padding:10px 12px;border-radius:10px;background:#1c2a78;color:#c9d2ff}
+.steps span b{display:block;font-size:13px;color:#8f9bd6;font-weight:600}
+.steps span.on{background:var(--yel);color:#01125c}.steps span.on b{color:#01125c}
+.steps span.done{background:#2b3b94;color:#fff}
+</style>
+<header class="top">
+<div class="wrap">
+<div class="kick">Модуль 1 · Підсумковий тренажер</div>
+<h1>Від запиту до проблеми</h1>
+<p>Оберіть кейс і варіант, B2C чи B2B, і пройдіть шість кроків: від запиту стейкхолдера до проблеми й бажаного результату. Після кожного кроку ви побачите розбір.</p>
+<p style="font-size:14px;color:#aab3dc">Кейси гіпотетичні й створені суто для навчання.</p>
+<div class="steps" id="steps"></div>
+</div>
+</header>
+
+<style>
+main{padding:32px 0 48px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px}
+.q h2{font-size:24px;margin-bottom:6px}
+.q .lead{color:var(--muted);margin:0 0 16px}
+.item{border-top:1px solid var(--line);padding:14px 0;display:grid;gap:10px}
+.item:first-of-type{border-top:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--bg)}
+.choice{display:block;width:100%;text-align:left;margin-bottom:10px;padding:14px 16px}
+.choice[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.fb{border-radius:10px;padding:10px 14px;font-size:15.5px}
+.choice+.fb{margin:-4px 0 14px}
+.fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
+.fb .txt{color:var(--ink);display:block;margin-top:4px}
+.trap{display:inline-block;margin-top:6px;font-size:14px;font-weight:600;color:#01125c;background:#fff7dc;border:2px solid var(--yel);border-radius:8px;padding:2px 10px}
+.err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
+.nav{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-top:8px}
+.primary{background:#01125c;border-color:#01125c;color:#fff;font-weight:600}
+:root[data-theme=dark] .primary{background:var(--yel);border-color:var(--yel);color:#01125c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .primary{background:var(--yel);border-color:var(--yel);color:#01125c}}
+textarea{width:100%;min-height:110px;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink)}
+label.t{display:block;font-weight:600;color:var(--navy);margin:14px 0 6px}
+.box{background:var(--soft);border-radius:12px;padding:16px 18px;margin-top:14px}
+.box h3{font-size:17px;margin-bottom:6px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:8px}
+.check input{width:22px;height:22px;margin-top:3px;accent-color:#01125c}
+.mine{white-space:pre-wrap;border-left:4px solid var(--yel);padding:8px 14px;margin:8px 0;background:var(--card)}
+.score{font-size:44px;font-weight:700;color:var(--navy);line-height:1}
+.hidden{display:none}
+.facts{margin:0;padding-left:20px}.facts li{margin:6px 0}
+.msg{background:var(--soft);border-left:4px solid var(--yel);border-radius:10px;padding:14px 18px;margin:6px 0 4px;font-size:18px}
+.msg b{display:block;font-size:14px;color:var(--muted);margin-bottom:4px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.pick button{text-align:left;padding:16px;min-height:auto}.pick button[aria-pressed=true]{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.pick small{display:block;color:var(--muted);margin-top:4px;font-size:14px}
+.check input{accent-color:#01125c}
+.steps span{flex:1 1 95px}
+.res{margin:6px 0 0;padding-left:20px}.res li{margin:6px 0}
+</style>
+<main class="wrap" aria-live="polite">
+<div id="stage"></div>
+<div class="nav">
+<button id="back" type="button">← Назад</button>
+<span id="err" class="err" role="alert"></span>
+<button id="next" type="button" class="primary">Перевірити</button>
+</div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<footer><div class="wrap"><span>Курс «Research for non-researchers» · Модуль 1</span><span>© Ольга Красько, 2027</span></div></footer>
+
+<script>
+{
+const S=[{n:'Старт',t:'Кейс і варіант'},{n:'Крок 1',t:'Що просять насправді'},{n:'Крок 2',t:'Що буде успіхом'},{n:'Крок 3',t:'Припущення'},{n:'Крок 4',t:'Упередження'},{n:'Крок 5',t:'Що відповість дослідження'},{n:'Крок 6',t:'Переписати запит'},{n:'Фінал',t:'Результат'}];
+const B={fc:'Хибний консенсус',conf:'Підтвердження',anchor:'Ефект якоря',surv:'Упередження виживання'};
+const BW={fc:'Команда переносить власні вподобання чи думку кількох людей на всіх користувачів.',conf:'Кілька гучних сигналів сприймаються як доказ, а все, що їм суперечить, не помічають.',anchor:'Перше запропоноване рішення задає рамку, і далі обговорюють лише його варіації.',surv:'Висновки роблять за тими, хто лишився, а про тих, хто пішов, нічого не знають.'};
+const L={res:'Відповість дослідження',exp:'Потрібен експеримент',pm:'Рішення продакта'};
+const FA={fact:'Факт',as:'Припущення'};
+const V={
+'backlog-b2c':{c:'«Потрібні гіпотези для беклогу»',seg:'B2C · фітнес-застосунок',who:'Лід',msg:'«У конкурентів з\'явилися спільні челенджі, нам теж треба. Закинь в беклог на наступний квартал»',
+s1:[{t:'Проблема: у застосунку немає спільних челенджів',ok:false,why:'Це рішення, перевдягнене в проблему: «немає фічі» — не проблема користувача.'},{t:'Рішення — спільні челенджі; проблеми в повідомленні немає, є лише «у конкурентів є»',ok:true,why:'Запит описує фічу й посилається на конкурентів, але не каже, що не так у наших користувачів.'},{t:'Проблема: конкуренти нас обганяють',ok:false,why:'Це припущення: даних про те, що ми втрачаємо користувачів через челенджі, немає.'}],
+s2:[{t:'Запустити спільні челенджі до кінця кварталу',ok:false,why:'Це output: випуск фічі нічого не каже про зміну поведінки.'},{t:'Більше людей тренуються щонайменше раз на тиждень на другому місяці після реєстрації',ok:true,why:'Це outcome: зміна поведінки, якої ми хочемо досягти.'},{t:'Додати п\'ять типів челенджів',ok:false,why:'Це теж output: те, що зробить команда.'}],
+s3:[{q:'«У конкурентів з\'явилися спільні челенджі»',a:'fact',why:'Це можна перевірити, відкривши застосунки конкурентів.'},{q:'«Наші користувачі хочуть того ж, що й у конкурентів»',a:'as',why:'На цьому тримається весь запит, але ніхто цього не перевіряв.'},{q:'«Челенджі допомагають конкурентам утримувати користувачів»',a:'as',why:'Ми бачимо фічу, але не бачимо їхніх цифр утримання.'}],
+s4:['fc'],s4why:'Хибний консенсус: «усі хочуть челенджі», бо вони є в конкурентів і подобаються команді.',
+s5:[{q:'«Як наші користувачі зараз тренуються з друзями чи разом з кимось?»',a:'res',why:'Це питання про теперішній досвід, на нього відповідають інтерв\'ю.'},{q:'«Чому люди перестають тренуватися через місяць?»',a:'res',why:'Аналітика покаже, коли люди зникають, інтерв\'ю — чому.'},{q:'«Чи користуватимуться наші люди спільними челенджами?»',a:'exp',why:'Це питання про майбутню поведінку: перевіряють fake door чи пілотом.'},{q:'«Ставимо челенджі в наступний квартал чи ні?»',a:'pm',why:'Дослідження дасть дані, але рішення про пріоритет за продактом.'}],
+s6:'«Ми не знаємо, чи є в наших користувачів проблема, яку розв\'язують челенджі. Припускаємо, що людям бракує мотивації тренуватися регулярно. Успіх — більше людей тренуються щонайменше раз на тиждень на другому місяці після реєстрації».'},
+'backlog-b2b':{c:'«Потрібні гіпотези для беклогу»',seg:'B2B · SaaS для команд',who:'Сейлз',msg:'«Три клієнти просять кастомні звіти. Без них не продовжать контракт»',
+s1:[{t:'Проблема: у продукті немає кастомних звітів',ok:false,why:'Це рішення, перевдягнене в проблему.'},{t:'Проблема: клієнти йдуть до конкурентів',ok:false,why:'Це припущення: поки що є лише загроза від трьох клієнтів.'},{t:'Рішення — кастомні звіти; проблема прихована: які дані потрібні клієнтам і навіщо',ok:true,why:'Клієнти назвали рішення, а що саме вони не можуть зробити зараз, ми не знаємо.'}],
+s2:[{t:'Випустити конструктор кастомних звітів',ok:false,why:'Це output: випуск фічі.'},{t:'Зробити по окремому звіту для кожного з трьох клієнтів',ok:false,why:'Це теж output, і він вирішує запит трьох людей, а не проблему.'},{t:'Клієнти самі отримують дані для звіту керівництву, без запиту до підтримки',ok:true,why:'Це outcome: зміна в тому, як клієнти працюють.'}],
+s3:[{q:'«Ці троє справді не продовжать контракт без звітів»',a:'as',why:'Так каже сейлз, але переговорна позиція клієнта і його реальна поведінка — різні речі.'},{q:'«Сейлз отримав запит від трьох клієнтів»',a:'fact',why:'Це факт: запит був.'},{q:'«Іншим клієнтам потрібне те саме»',a:'as',why:'Троє гучних клієнтів не обов\'язково говорять за всіх.'}],
+s4:['conf'],s4why:'Підтвердження: три гучні клієнти стають «усіма клієнтами».',
+s5:[{q:'«Що клієнти роблять зі звітами і кому їх показують?»',a:'res',why:'Це питання про теперішній досвід, на нього відповідають інтерв\'ю.'},{q:'«Які звіти клієнти будують найчастіше?»',a:'res',why:'Відповідь є в аналітиці продукту.'},{q:'«Чи продовжать клієнти контракт, якщо ми дамо звіти?»',a:'exp',why:'Це майбутня поведінка: перевіряють пілотом чи прототипом із цими клієнтами.'},{q:'«Робимо звіти для трьох клієнтів вручну чи будуємо фічу для всіх?»',a:'pm',why:'Дослідження дасть дані, але вибір за продактом.'}],
+s6:'«Троє клієнтів кажуть, що без кастомних звітів не продовжать контракт. Ми не знаємо, які дані їм потрібні й навіщо. Успіх — клієнти самі отримують потрібні для своєї звітності дані й продовжують контракт».'},
+'metric-b2c':{c:'«Метрика стоїть»',seg:'B2C · застосунок',who:'Лід',msg:'«Активація третій місяць на місці. Давай переробимо онбординг, він застарів»',
+s1:[{t:'Проблема: онбординг застарів',ok:false,why:'Це гіпотеза ліда про причину, а не проблема.'},{t:'Проблема — активація не росте; рішення — переробити онбординг; зв\'язок між ними — припущення',ok:true,why:'Тут є і проблема, і рішення, але те, що одне спричиняє інше, ніхто не перевіряв.'},{t:'Проблеми немає, це звичайна задача на редизайн',ok:false,why:'Проблема є: метрика стоїть третій місяць.'}],
+s2:[{t:'Запустити новий онбординг',ok:false,why:'Це output.'},{t:'Оновити дизайн онбордингу під новий стиль',ok:false,why:'Це теж output.'},{t:'Більша частка нових користувачів доходить до ключової дії за перший тиждень',ok:true,why:'Це outcome: зміна поведінки, яку має дати рішення.'}],
+s3:[{q:'«Активація не змінюється третій місяць»',a:'fact',why:'Це видно в аналітиці.'},{q:'«Активація стоїть через онбординг»',a:'as',why:'Причина може бути де завгодно: в ціні, в каналах залучення, в самому продукті.'},{q:'«Застарілий вигляд онбордингу відлякує людей»',a:'as',why:'Це смакове судження, не перевірене на користувачах.'}],
+s4:['anchor','surv'],s4why:'Ефект якоря: перша гіпотеза ліда «онбординг застарів» задає рамку. Упередження виживання: про онбординг судять за відгуками тих, хто його пройшов і лишився.',
+s5:[{q:'«На якому кроці нові користувачі відпадають?»',a:'res',why:'Відповідь є в аналітиці воронки.'},{q:'«Чому люди не доходять до ключової дії?»',a:'res',why:'Інтерв\'ю й юзабіліті-тести покажуть причини.'},{q:'«Чи підніме новий онбординг активацію?»',a:'exp',why:'Це майбутня поведінка: перевіряють A/B-тестом.'},{q:'«Переробляємо онбординг чи беремо інший пріоритет?»',a:'pm',why:'Дослідження дасть дані, але вибір за продактом.'}],
+s6:'«Частка нових користувачів, які доходять до ключової дії, третій місяць не росте. Ми не знаємо, де й чому вони зупиняються. Успіх — більше нових користувачів доходять до ключової дії за перший тиждень».'},
+'metric-b2b':{c:'«Метрика стоїть»',seg:'B2B · SaaS для команд',who:'CS',msg:'«Новий модуль планування після запуску ввімкнули заледве кілька компаній. Треба зробити навчальний вебінар»',
+s1:[{t:'Проблема: клієнтам бракує навчання',ok:false,why:'Це гіпотеза CS про причину, а не проблема.'},{t:'Проблема: модуль поганий',ok:false,why:'Це теж припущення: даних про якість модуля немає.'},{t:'Проблема — модуль майже не вмикають; рішення — вебінар; що клієнти не розуміють модуль — припущення',ok:true,why:'Проблема видна в даних, а причина й рішення — поки лише здогадки.'}],
+s2:[{t:'Провести вебінар для всіх клієнтів',ok:false,why:'Це output.'},{t:'Більше компаній регулярно планують роботу в новому модулі',ok:true,why:'Це outcome: зміна поведінки клієнтів.'},{t:'Кількість реєстрацій на вебінар',ok:false,why:'Це показник активності навколо рішення, а не результат для клієнтів.'}],
+s3:[{q:'«Модуль увімкнули лише кілька компаній»',a:'fact',why:'Це видно в даних.'},{q:'«Клієнти не розуміють, як користуватися модулем»',a:'as',why:'Можливо, вони розуміють, але модуль їм не потрібен.'},{q:'«Клієнтам узагалі потрібен модуль планування»',a:'as',why:'На цьому тримається і модуль, і вебінар, але це не перевірено.'}],
+s4:['anchor'],s4why:'Ефект якоря: перше рішення «зробити вебінар» задає рамку, і команда обговорює формат вебінару, а не причину.',
+s5:[{q:'«Скільки компаній відкривали модуль і де зупинилися?»',a:'res',why:'Відповідь є в аналітиці.'},{q:'«Як клієнти зараз планують роботу без модуля?»',a:'res',why:'Це теперішній досвід, на нього відповідають інтерв\'ю.'},{q:'«Чи почнуть компанії користуватися модулем після вебінару?»',a:'exp',why:'Це майбутня поведінка: перевіряють на частині клієнтів.'},{q:'«Робимо вебінар чи доробляємо модуль?»',a:'pm',why:'Дослідження дасть дані, але вибір за продактом.'}],
+s6:'«Новий модуль планування ввімкнули лише кілька компаній. Ми не знаємо, чи клієнтам потрібне таке планування і що їм заважає ним користуватися. Успіх — більше компаній регулярно планують роботу в модулі».'}
+};
+const fresh=()=>({step:0,checked:{},key:null,s1:null,s2:null,s3:{},s4:new Set(),s5:{},p:'',sc:{}});
+let st=fresh();
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cur=()=>V[st.key];
+function steps(){$('steps').innerHTML=S.map((s,i)=>`<span class="${i===st.step?'on':i<st.step?'done':''}"><b>${s.n}</b>${s.t}</span>`).join('')}
+function fb(ok,head,txt){return `<div class="fb ${ok?'ok':'bad'}"><b>${head}</b>${txt?`<span class="txt">${txt}</span>`:''}</div>`}
+const msg=()=>`<div class="msg"><b>${cur().who} пише:</b>${cur().msg}</div>`;
+function choiceList(k,name,opts,sel){return opts.map((o,i)=>`<button type="button" class="choice" data-${name}="${i}" aria-pressed="${sel===i}" ${k?'disabled':''}>${o.t}</button>${k?fb(o.ok,o.ok?(sel===i?'Так, це правильний варіант.':'Ось правильний варіант.'):(sel===i?'Неправильно.':'Неправильний варіант.'),o.why):''}`).join('')}
+function r0(){
+return `<section class="q"><h2>Оберіть кейс і варіант</h2><p class="lead">Кожен кейс має дві версії: для B2C- і для B2B-продукту.</p><div class="pick">${Object.keys(V).map(k=>`<button type="button" data-key="${k}" aria-pressed="${st.key===k}"><b>${V[k].c}</b><small>${V[k].seg}</small></button>`).join('')}</div>${st.key?`<p class="lead" style="margin:18px 0 0">Ваш запит:</p>${msg()}`:''}</section>`}
+function r1(){const k=st.checked[1];return `<section class="q"><h2>Що тут насправді просять?</h2>${msg()}<p class="lead" style="margin-top:12px">Що в повідомленні є рішенням, а що проблемою? Подекуди проблеми в повідомленні немає взагалі.</p>${choiceList(k,'s1',cur().s1,st.s1)}</section>`}
+function r2(){const k=st.checked[2];return `<section class="q"><h2>Який результат був би успіхом?</h2>${msg()}<p class="lead" style="margin-top:12px">Оберіть outcome — зміну поведінки людей чи бізнесу, а не те, що випустить команда.</p>${choiceList(k,'s2',cur().s2,st.s2)}</section>`}
+function r3(){const k=st.checked[3];return `<section class="q"><h2>На яких припущеннях тримається запит?</h2>${msg()}<p class="lead" style="margin-top:12px">Позначте, що тут факт, а що припущення.</p>${cur().s3.map((x,i)=>`<div class="item"><div>${x.q}</div><div class="opts">${Object.keys(FA).map(v=>`<button type="button" data-s3="${i}" data-v="${v}" aria-pressed="${st.s3[i]===v}" ${k?'disabled':''}>${FA[v]}</button>`).join('')}</div>${k?fb(st.s3[i]===x.a,st.s3[i]===x.a?'Так: '+FA[x.a].toLowerCase()+'.':'Неправильно. Правильна відповідь: '+FA[x.a].toLowerCase()+'.',x.why):''}</div>`).join('')}</section>`}
+function r4(){const k=st.checked[4],ok=cur().s4;return `<section class="q"><h2>Яке упередження тут може спрацювати?</h2>${msg()}<p class="lead" style="margin-top:12px">Оберіть одне чи кілька.</p>${Object.keys(B).map(b=>{const on=st.s4.has(b),right=ok.includes(b);return `<button type="button" class="choice" data-s4="${b}" aria-pressed="${on}" ${k?'disabled':''}><b>${B[b]}</b><span style="display:block;color:var(--muted);font-size:15px;margin-top:2px">${BW[b]}</span></button>${k?fb(right,right?(on?'Так, це спрацьовує тут.':'Це теж спрацьовує тут.'):(on?'Неправильно: тут це не головне.':'Неправильний варіант.'),''):''}`}).join('')}${k?`<div class="box"><h3>Розбір</h3>${cur().s4why}</div>`:''}</section>`}
+function r5(){const k=st.checked[5];return `<section class="q"><h2>На що тут може відповісти дослідження, а на що ні?</h2><p class="lead">Розсортуйте питання до кейсу.</p>${cur().s5.map((x,i)=>`<div class="item"><div>${x.q}</div><div class="opts">${Object.keys(L).map(v=>`<button type="button" data-s5="${i}" data-v="${v}" aria-pressed="${st.s5[i]===v}" ${k?'disabled':''}>${L[v]}</button>`).join('')}</div>${k?fb(st.s5[i]===x.a,st.s5[i]===x.a?'Так: '+L[x.a].toLowerCase()+'.':'Неправильно. Правильна відповідь: '+L[x.a].toLowerCase()+'.',x.why):''}</div>`).join('')}</section>`}
+function r6(){const k=st.checked[6];return `<section class="q"><h2>Перепишіть запит</h2>${msg()}<label class="t" for="p">Сформулюйте проблему й бажаний результат своїми словами.</label><textarea id="p" ${k?'readonly':''}>${esc(st.p)}</textarea>${k?`<div class="box"><h3>Зразок</h3>${cur().s6}<h3 style="margin-top:14px">Перевірте себе</h3><label class="check"><input type="checkbox"><span>Я назвав чи назвала, у кого проблема.</span></label><label class="check"><input type="checkbox"><span>Це проблема, а не рішення.</span></label><label class="check"><input type="checkbox"><span>Результат можна виміряти.</span></label></div>`:''}</section>`}
+function r7(){const v=Object.values(st.sc),tot=v.reduce((a,b)=>a+b[0],0),max=v.reduce((a,b)=>a+b[1],0);
+return `<section class="q"><h2>Ваш результат</h2><div class="score">${tot} з ${max}</div><p class="lead" style="margin-top:8px">Стільки відповідей у кроках 1–5 збіглося з розбором. Крок 6 ви оцінюєте самі за чеклістом.</p><button type="button" id="again">Пройти інший кейс</button></section>`}
+const R=[r0,r1,r2,r3,r4,r5,r6,r7];
+function render(){steps();$('stage').innerHTML=R[st.step]();$('back').style.visibility=st.step?'visible':'hidden';
+const n=$('next');if(st.step===7){n.classList.add('hidden')}else{n.classList.remove('hidden');n.textContent=st.step===0?'Почати →':st.checked[st.step]?(st.step===6?'До результату →':'Далі →'):(st.step===6?'Показати зразок':'Перевірити')}
+$('err').textContent='';const a=$('again');if(a)a.onclick=()=>{st=fresh();render();scrollTo(0,0)}}
+$('stage').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+if(d.key!==undefined){if(st.key!==d.key){const k=d.key;st=fresh();st.key=k}}
+else if(d.s1!==undefined)st.s1=+d.s1;else if(d.s2!==undefined)st.s2=+d.s2;else if(d.s3!==undefined)st.s3[d.s3]=d.v;
+else if(d.s4!==undefined){st.s4.has(d.s4)?st.s4.delete(d.s4):st.s4.add(d.s4)}else if(d.s5!==undefined)st.s5[d.s5]=d.v;else return;render()});
+$('stage').addEventListener('input',e=>{if(e.target.id==='p')st.p=e.target.value;$('err').textContent=''});
+function check(){const s=st.step,E=$('err'),c=cur();
+if(s===0){if(!st.key)return E.textContent='Оберіть кейс і варіант.';st.step=1;render();scrollTo(0,0);return}
+if(s===1){if(st.s1===null)return E.textContent='Оберіть варіант.';st.sc[1]=[c.s1[st.s1].ok?1:0,1]}
+if(s===2){if(st.s2===null)return E.textContent='Оберіть варіант.';st.sc[2]=[c.s2[st.s2].ok?1:0,1]}
+if(s===3){if(Object.keys(st.s3).length<c.s3.length)return E.textContent='Позначте всі твердження.';st.sc[3]=[c.s3.filter((x,i)=>st.s3[i]===x.a).length,c.s3.length]}
+if(s===4){if(!st.s4.size)return E.textContent='Оберіть хоча б одне упередження.';st.sc[4]=[Object.keys(B).filter(b=>st.s4.has(b)===c.s4.includes(b)).length,Object.keys(B).length]}
+if(s===5){if(Object.keys(st.s5).length<c.s5.length)return E.textContent='Розсортуйте всі питання.';st.sc[5]=[c.s5.filter((x,i)=>st.s5[i]===x.a).length,c.s5.length]}
+if(s===6){if(!st.p.trim())return E.textContent='Перепишіть запит, щоб побачити зразок.'}
+st.checked[s]=true;render()}
+$('next').onclick=()=>{if(st.step>0&&st.checked[st.step]){st.step++;render();scrollTo(0,0)}else check()};
+$('back').onclick=()=>{if(st.step){st.step--;render();scrollTo(0,0)}};
+render();
+}
+</script>
+</body>
+</html>
