@@ -1,0 +1,17 @@
+<!-- Квіз «Поштомати» · урок 1.1. Вставте в блок коду Kwiga.
+     Замініть посилання в src на адресу файлу на GitHub Pages. -->
+<iframe id="rfnq-frame"
+  src="https://ВАШ-ЛОГІН.github.io/НАЗВА-РЕПОЗИТОРІЮ/urok-1-1-kviz-poshtomaty.html"
+  title="Квіз «Поштомати»"
+  style="width:100%;border:0;height:1700px;display:block"
+  scrolling="no" loading="lazy"></iframe>
+<script>
+(function(){
+  var f=document.getElementById('rfnq-frame');
+  window.addEventListener('message',function(e){
+    if(e.source!==f.contentWindow||!e.data||!e.data.rfnq)return;
+    if(e.data.rfnq==='h')f.style.height=e.data.h+'px';
+    if(e.data.rfnq==='top')f.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+})();
+</script>
